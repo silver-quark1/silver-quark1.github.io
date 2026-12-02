@@ -1,0 +1,1497 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>慢生活_慢节奏日常影像_慢叙社区</title>
+  <meta name="description" content="慢叙是专注慢生活的视频品牌官网，提供原创高清慢生活影像、社区交流与创作者扶持，持续打造值得信赖的品质内容生态。">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23f0e7dd'/%3E%3Cpath d='M8 22 Q16 6 24 22' stroke='%238b5e3c' stroke-width='2.5' fill='none' stroke-linecap='round'/%3E%3Ccircle cx='16' cy='13' r='2.6' fill='%238b5e3c'/%3E%3C/svg%3E">
+  <style>
+    :root {
+      --ink: #2c2722;
+      --ink-soft: #5a5148;
+      --muted: #8a7f74;
+      --paper: #faf7f3;
+      --card: #ffffff;
+      --line: #e6ddd3;
+      --accent: #b8653a;
+      --accent-soft: #f3e3d8;
+      --accent-deep: #8b3f1f;
+      --sage: #6f7f68;
+      --sage-soft: #e4ebe0;
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --radius-sm: 10px;
+      --shadow: 0 10px 30px -18px rgba(60, 40, 20, 0.35);
+      --maxw: 1160px;
+      --sticky-h: 112px;
+      --font: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", system-ui, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: var(--font);
+      background: var(--paper);
+      color: var(--ink);
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+      font-size: 16px;
+    }
+    img, svg { max-width: 100%; display: block; }
+    a { color: inherit; text-decoration: none; }
+    button { font-family: inherit; cursor: pointer; }
+    h1, h2, h3, h4 { line-height: 1.35; margin: 0; font-weight: 700; letter-spacing: 0.01em; }
+    p { margin: 0; }
+    ul { margin: 0; padding: 0; list-style: none; }
+    .wrap { width: 100%; max-width: var(--maxw); margin: 0 auto; padding: 0 24px; }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-size: 12px; letter-spacing: 0.18em; font-weight: 700;
+      color: var(--accent-deep); text-transform: uppercase;
+    }
+    .eyebrow::before { content: ""; width: 22px; height: 2px; background: var(--accent); border-radius: 2px; }
+    section { scroll-margin-top: var(--sticky-h); }
+
+    /* ---------- Sticky Announcement + Header ---------- */
+    .sticky-shell { position: sticky; top: 0; z-index: 60; }
+    .announce {
+      background: var(--accent-deep); color: #fdf6f0;
+      font-size: 13px; line-height: 1.5;
+    }
+    .announce .wrap {
+      display: flex; align-items: center; gap: 14px; padding-top: 9px; padding-bottom: 9px;
+      flex-wrap: wrap;
+    }
+    .announce-tag {
+      flex: none; display: inline-flex; align-items: center; gap: 6px;
+      background: rgba(255,255,255,0.16); border: 1px solid rgba(255,255,255,0.28);
+      border-radius: 999px; padding: 2px 11px; font-size: 11.5px; font-weight: 700;
+      letter-spacing: 0.06em;
+    }
+    .announce-tag .dot { width: 6px; height: 6px; border-radius: 50%; background: #ffd9a8; }
+    .announce p { flex: 1 1 260px; min-width: 0; }
+    .announce a { text-decoration: underline; text-underline-offset: 3px; font-weight: 700; white-space: nowrap; }
+    .announce a:hover { color: #ffe2bf; }
+
+    .site-header { background: var(--paper); border-bottom: 1px solid var(--line); }
+    .site-header .wrap {
+      display: flex; align-items: center; justify-content: space-between; gap: 28px;
+      height: 68px;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; flex: none; }
+    .brand-mark {
+      width: 42px; height: 42px; border-radius: 12px;
+      background: linear-gradient(145deg, #dcc3ad, #b8653a);
+      display: grid; place-items: center; color: #fff; font-weight: 800; font-size: 19px;
+      box-shadow: 0 6px 14px -8px rgba(140, 70, 30, 0.75);
+      font-family: Georgia, serif;
+    }
+    .brand-name { font-size: 19px; font-weight: 800; letter-spacing: 0.02em; }
+    .brand-sub { font-size: 11px; color: var(--muted); letter-spacing: 0.14em; }
+    .nav { display: flex; align-items: center; gap: 26px; }
+    .nav a {
+      font-size: 14.5px; color: var(--ink-soft); font-weight: 600; position: relative; padding: 4px 0;
+      transition: color 0.2s ease;
+    }
+    .nav a::after {
+      content: ""; position: absolute; left: 0; bottom: -2px; width: 0; height: 2px;
+      background: var(--accent); border-radius: 2px; transition: width 0.25s ease;
+    }
+    .nav a:hover { color: var(--accent-deep); }
+    .nav a:hover::after { width: 100%; }
+    .header-tools { display: flex; align-items: center; gap: 12px; flex: none; }
+    .search {
+      display: flex; align-items: center; gap: 8px;
+      background: #fff; border: 1px solid var(--line); border-radius: 999px;
+      padding: 7px 8px 7px 15px; width: 236px; transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    .search:focus-within { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(184,101,58,0.13); }
+    .search input {
+      border: 0; outline: 0; flex: 1; min-width: 0; font-size: 13.5px;
+      background: transparent; color: var(--ink); font-family: inherit;
+    }
+    .search input::placeholder { color: #b3a89d; }
+    .search button {
+      border: 0; background: var(--accent); color: #fff; border-radius: 999px;
+      width: 30px; height: 30px; display: grid; place-items: center; flex: none;
+      transition: background 0.2s;
+    }
+    .search button:hover { background: var(--accent-deep); }
+    .search-result {
+      position: absolute; top: calc(100% + 6px); right: 0; width: 300px; max-width: 84vw;
+      background: #fff; border: 1px solid var(--line); border-radius: var(--radius-md);
+      box-shadow: var(--shadow); padding: 12px 14px; font-size: 13px; display: none; z-index: 80;
+    }
+    .search-result.show { display: block; }
+    .search-result strong { color: var(--accent-deep); }
+    .tool-wrap { position: relative; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      border-radius: 999px; font-weight: 700; font-size: 14px; border: 1px solid transparent;
+      padding: 11px 22px; transition: transform 0.18s ease, background 0.2s, color 0.2s, box-shadow 0.2s;
+    }
+    .btn:active { transform: translateY(1px) scale(0.99); }
+    .btn-primary { background: var(--accent); color: #fff; box-shadow: 0 10px 22px -14px rgba(139,63,31,0.9); }
+    .btn-primary:hover { background: var(--accent-deep); }
+    .btn-ghost { background: transparent; border-color: var(--line); color: var(--ink-soft); }
+    .btn-ghost:hover { border-color: var(--accent); color: var(--accent-deep); background: #fff; }
+    .btn-sm { padding: 7px 15px; font-size: 12.5px; }
+    .navbar-toggle {
+      display: none; width: 42px; height: 42px; border-radius: 12px;
+      border: 1px solid var(--line); background: #fff; align-items: center; justify-content: center;
+      flex-direction: column; gap: 5px;
+    }
+    .navbar-toggle span { display: block; width: 18px; height: 2px; background: var(--ink-soft); border-radius: 2px; transition: 0.25s; }
+    .navbar-toggle[aria-expanded="true"] span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .navbar-toggle[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
+    .navbar-toggle[aria-expanded="true"] span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+    /* ---------- Hero ---------- */
+    .hero { padding: 56px 0 30px; }
+    .hero-grid {
+      display: grid; grid-template-columns: 5fr 5fr; gap: 48px; align-items: center;
+      minmax(0,1fr); grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    }
+    .hero-copy { min-width: 0; }
+    .hero h1 {
+      font-size: clamp(34px, 4.6vw, 54px); letter-spacing: -0.015em; margin: 14px 0 18px;
+      line-height: 1.18;
+    }
+    .hero h1 em { font-style: normal; color: var(--accent); position: relative; }
+    .hero-lead { font-size: 16.5px; color: var(--ink-soft); max-width: 52ch; }
+    .hero-intro {
+      margin-top: 18px; font-size: 14.5px; color: var(--ink-soft);
+      border-left: 3px solid var(--accent-soft); padding-left: 16px; max-width: 54ch;
+    }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 26px; }
+    .hero-stats {
+      display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 14px;
+      margin-top: 32px; border-top: 1px solid var(--line); padding-top: 22px;
+    }
+    .stat-num { font-size: clamp(24px, 2.6vw, 32px); font-weight: 800; color: var(--accent-deep); letter-spacing: -0.01em; }
+    .stat-label { font-size: 12.5px; color: var(--muted); margin-top: 2px; }
+    .hero-visual { position: relative; min-width: 0; }
+    .hero-figure {
+      border-radius: var(--radius-lg); overflow: hidden; background: #d9c4ae;
+      box-shadow: var(--shadow);
+    }
+    .hero-figure svg { width: 100%; height: auto; display: block; }
+    .hero-badge {
+      position: absolute; left: 18px; bottom: 18px;
+      background: rgba(250,247,243,0.94); backdrop-filter: blur(6px);
+      border-radius: 12px; padding: 10px 15px; font-size: 12.5px; font-weight: 700;
+      color: var(--accent-deep); display: flex; align-items: center; gap: 9px;
+      box-shadow: 0 8px 20px -12px rgba(0,0,0,0.4);
+    }
+    .hero-badge .pulse { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); flex: none; }
+
+    /* ---------- Section shared ---------- */
+    .section { padding: 66px 0; }
+    .section-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; margin-bottom: 34px; flex-wrap: wrap; }
+    .section-head h2 { font-size: clamp(24px, 2.8vw, 34px); letter-spacing: -0.01em; margin-top: 10px; }
+    .section-head p { color: var(--ink-soft); max-width: 56ch; font-size: 14.5px; margin-top: 8px; }
+    .link-more {
+      font-size: 13.5px; font-weight: 700; color: var(--accent-deep);
+      display: inline-flex; align-items: center; gap: 6px; white-space: nowrap;
+    }
+    .link-more:hover { text-decoration: underline; text-underline-offset: 4px; }
+    .divider { height: 1px; background: var(--line); }
+
+    /* ---------- Focus content ---------- */
+    .focus-grid { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); gap: 30px; }
+    .focus-main { background: var(--card); border-radius: var(--radius-lg); overflow: hidden; box-shadow: var(--shadow); display: flex; flex-direction: column; }
+    .focus-media { aspect-ratio: 16 / 9; background: #c8d2c2; }
+    .focus-media svg { width: 100%; height: 100%; }
+    .focus-body { padding: 24px 26px 26px; }
+    .tag {
+      display: inline-block; font-size: 11.5px; font-weight: 700; letter-spacing: 0.06em;
+      padding: 4px 10px; border-radius: 999px; background: var(--accent-soft); color: var(--accent-deep);
+    }
+    .tag.sage { background: var(--sage-soft); color: #47543f; }
+    .tag.outline { background: transparent; border: 1px solid var(--line); color: var(--muted); }
+    .focus-body h3 { font-size: clamp(20px, 2.2vw, 26px); margin: 12px 0 10px; }
+    .focus-body p { color: var(--ink-soft); font-size: 14.5px; }
+    .meta-row {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 14px;
+      margin-top: 18px; padding-top: 16px; border-top: 1px dashed var(--line);
+      font-size: 12.5px; color: var(--muted);
+    }
+    .meta-row .avatar-xs {
+      width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center;
+      background: #dcd2c6; color: #6b5a49; font-size: 11.5px; font-weight: 800;
+    }
+    .actions { display: flex; align-items: center; gap: 8px; margin-left: auto; flex-wrap: wrap; }
+    .act {
+      display: inline-flex; align-items: center; gap: 5px; border: 1px solid var(--line);
+      background: #fff; border-radius: 999px; padding: 5px 11px; font-size: 12px; color: var(--ink-soft);
+      font-weight: 600; transition: all 0.18s ease;
+    }
+    .act:hover { border-color: var(--accent); color: var(--accent-deep); background: #fdf6f1; }
+    .act.active { background: var(--accent-soft); border-color: #e2c5b1; color: var(--accent-deep); }
+    .focus-side { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+    .side-item {
+      background: var(--card); border: 1px solid var(--line); border-radius: var(--radius-md);
+      padding: 16px 18px; display: flex; gap: 14px; align-items: flex-start;
+      transition: transform 0.2s ease, border-color 0.2s, box-shadow 0.2s;
+      min-width: 0;
+    }
+    .side-item:hover { transform: translateY(-2px); border-color: #d9c6b5; box-shadow: var(--shadow); }
+    .side-thumb {
+      flex: none; width: 96px; aspect-ratio: 16 / 10; border-radius: 9px; overflow: hidden; background: #ded3c6;
+    }
+    .side-thumb svg { width: 100%; height: 100%; }
+    .side-info { min-width: 0; }
+    .side-info h3 { font-size: 15px; margin-bottom: 5px; }
+    .side-info p { font-size: 12.8px; color: var(--muted); }
+    .side-info .meta-mini { margin-top: 7px; font-size: 11.5px; color: var(--muted); display: flex; gap: 10px; flex-wrap: wrap; }
+
+    /* ---------- Video list ---------- */
+    .video-band { background: #fff; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+    .video-list { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 20px; }
+    .video-card {
+      background: var(--paper); border-radius: var(--radius-md); border: 1px solid var(--line);
+      padding: 20px 22px; display: flex; flex-direction: column; gap: 10px;
+      transition: border-color 0.2s, transform 0.2s, box-shadow 0.2s; min-width: 0;
+    }
+    .video-card:hover { border-color: #d9c6b5; transform: translateY(-3px); box-shadow: var(--shadow); }
+    .video-card h3 { font-size: 16.5px; }
+    .video-card p { font-size: 13.5px; color: var(--ink-soft); }
+    .video-meta { display: flex; flex-wrap: wrap; gap: 12px; font-size: 12px; color: var(--muted); }
+    .video-foot { display: flex; align-items: center; gap: 8px; margin-top: auto; padding-top: 8px; flex-wrap: wrap; }
+    .video-foot .who { display: flex; align-items: center; gap: 7px; font-size: 12.5px; color: var(--ink-soft); font-weight: 600; }
+    .video-foot .actions { margin-left: auto; }
+
+    /* ---------- Topic / Brand story ---------- */
+    .story-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 40px; align-items: start; }
+    .story-copy h2 { font-size: clamp(24px, 2.8vw, 32px); margin: 10px 0 16px; }
+    .story-copy p { color: var(--ink-soft); font-size: 14.7px; margin-bottom: 14px; }
+    .story-copy .kw-parse { margin-top: 20px; }
+    .parse-block { margin-top: 22px; }
+    .parse-block h3 { font-size: 17px; margin-bottom: 8px; display: flex; align-items: center; gap: 10px; }
+    .parse-block h3 .num {
+      font-family: Georgia, serif; font-size: 12px; font-weight: 700; width: 24px; height: 24px; flex: none;
+      border-radius: 50%; background: var(--accent-soft); color: var(--accent-deep);
+      display: grid; place-items: center;
+    }
+    .parse-block p { font-size: 14.2px; color: var(--ink-soft); }
+    .story-visual { display: flex; flex-direction: column; gap: 18px; position: sticky; top: calc(var(--sticky-h) + 16px); }
+    .story-figure { border-radius: var(--radius-lg); overflow: hidden; box-shadow: var(--shadow); background: #c9b9a8; }
+    .story-figure svg { width: 100%; height: auto; }
+    .topic-list { display: flex; flex-direction: column; gap: 12px; }
+    .topic-item {
+      background: var(--card); border: 1px solid var(--line); border-radius: var(--radius-md);
+      padding: 15px 18px; display: flex; gap: 14px; align-items: flex-start;
+    }
+    .topic-item .badge-num {
+      font-family: Georgia, serif; font-weight: 800; color: var(--accent); font-size: 15px; flex: none;
+      width: 30px; height: 30px; border-radius: 9px; background: var(--accent-soft);
+      display: grid; place-items: center;
+    }
+    .topic-item h3 { font-size: 15px; margin-bottom: 4px; }
+    .topic-item p { font-size: 12.8px; color: var(--muted); }
+
+    /* ---------- Authors ---------- */
+    .authors-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 22px; }
+    .author-card {
+      background: var(--card); border: 1px solid var(--line); border-radius: var(--radius-lg);
+      padding: 24px; display: flex; gap: 18px; align-items: flex-start; min-width: 0;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    .author-card:hover { border-color: #d9c6b5; box-shadow: var(--shadow); }
+    .author-avatar {
+      flex: none; width: 58px; height: 58px; border-radius: 50%;
+      display: grid; place-items: center; font-weight: 800; font-size: 19px; color: #fff;
+      letter-spacing: 0;
+    }
+    .author-avatar.a1 { background: linear-gradient(140deg, #c98c62, #8b4a2b); }
+    .author-avatar.a2 { background: linear-gradient(140deg, #8fa08a, #566b53); }
+    .author-avatar.a3 { background: linear-gradient(140deg, #b4917b, #7c5a44); }
+    .author-avatar.a4 { background: linear-gradient(140deg, #a9b5c0, #647482); }
+    .author-main { min-width: 0; flex: 1; }
+    .author-main h3 { font-size: 16.5px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .author-main h3 .field { font-size: 11px; font-weight: 700; color: var(--sage); background: var(--sage-soft); border-radius: 999px; padding: 2px 9px; }
+    .author-stats { display: flex; gap: 16px; font-size: 12px; color: var(--muted); margin: 7px 0 9px; flex-wrap: wrap; }
+    .author-stats b { color: var(--ink-soft); font-weight: 700; }
+    .author-main p { font-size: 13px; color: var(--ink-soft); }
+    .author-more {
+      margin-top: 10px; font-size: 12.5px; font-weight: 700; color: var(--accent-deep);
+      background: none; border: 0; padding: 0;
+    }
+    .author-more:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+    /* ---------- Testimonials ---------- */
+    .testimonials { background: #fff; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+    .quote-grid { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 20px; }
+    .quote-card {
+      background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius-md);
+      padding: 22px; display: flex; flex-direction: column; gap: 12px; min-width: 0;
+      position: relative;
+    }
+    .quote-card::before {
+      content: "“"; font-family: Georgia, serif; font-size: 46px; line-height: 1;
+      color: #e6cbb8; position: absolute; top: 10px; right: 16px;
+    }
+    .quote-card p { font-size: 13.8px; color: var(--ink-soft); position: relative; z-index: 1; }
+    .quote-who { display: flex; align-items: center; gap: 10px; margin-top: auto; }
+    .quote-who .qw-avatar {
+      width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center;
+      font-size: 12px; font-weight: 800; color: #fff; background: #b9a18c; flex: none;
+    }
+    .quote-who .qw-name { font-size: 12.5px; font-weight: 700; }
+    .quote-who .qw-tag { font-size: 11px; color: var(--muted); }
+
+    /* ---------- FAQ ---------- */
+    .faq-list { display: flex; flex-direction: column; gap: 12px; max-width: 900px; }
+    details.faq {
+      background: var(--card); border: 1px solid var(--line); border-radius: var(--radius-md);
+      padding: 0 20px; transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    details.faq[open] { border-color: #d9c6b5; box-shadow: var(--shadow); }
+    details.faq summary {
+      list-style: none; cursor: pointer; padding: 17px 0; font-weight: 700; font-size: 15px;
+      display: flex; align-items: center; justify-content: space-between; gap: 16px;
+    }
+    details.faq summary::-webkit-details-marker { display: none; }
+    details.faq summary .plus {
+      flex: none; width: 24px; height: 24px; border-radius: 50%; border: 1px solid var(--line);
+      display: grid; place-items: center; font-size: 16px; color: var(--accent-deep);
+      transition: transform 0.2s, background 0.2s;
+    }
+    details.faq[open] summary .plus { transform: rotate(45deg); background: var(--accent-soft); }
+    details.faq p { padding: 0 0 18px; font-size: 13.8px; color: var(--ink-soft); }
+
+    /* ---------- News / partners ---------- */
+    .split-grid { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 40px; align-items: start; }
+    .news-list { display: flex; flex-direction: column; gap: 14px; }
+    .news-item {
+      display: flex; gap: 16px; padding-bottom: 14px; border-bottom: 1px dashed var(--line);
+      align-items: baseline; min-width: 0;
+    }
+    .news-item:last-child { border-bottom: 0; padding-bottom: 0; }
+    .news-date { flex: none; font-size: 12px; color: var(--muted); font-family: Georgia, serif; letter-spacing: 0.03em; }
+    .news-item h3 { font-size: 14.8px; margin-bottom: 3px; }
+    .news-item p { font-size: 12.8px; color: var(--muted); }
+    .partner-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 12px; }
+    .partner {
+      border: 1px solid var(--line); border-radius: var(--radius-sm); background: #fff;
+      padding: 16px 14px; font-size: 13px; font-weight: 700; color: var(--ink-soft);
+      display: flex; align-items: center; gap: 10px;
+    }
+    .partner .p-mark {
+      width: 26px; height: 26px; border-radius: 8px; flex: none; display: grid; place-items: center;
+      font-size: 11px; color: #fff; background: #b19781;
+    }
+    .partner:nth-child(2) .p-mark { background: #8a9a84; }
+    .partner:nth-child(3) .p-mark { background: #9a8db0; }
+    .partner:nth-child(4) .p-mark { background: #b5886a; }
+
+    /* ---------- Footer ---------- */
+    .site-footer { background: #2e2823; color: #cabfb4; padding: 52px 0 26px; margin-top: 20px; }
+    .footer-grid { display: grid; grid-template-columns: 1.5fr 1fr 1fr 1.2fr; gap: 34px; }
+    .footer-brand .brand-mark { background: linear-gradient(145deg, #c9a385, #8b3f1f); }
+    .footer-brand p { font-size: 13px; margin-top: 14px; max-width: 34ch; color: #a99d92; }
+    .footer-col h4 { font-size: 12.5px; letter-spacing: 0.12em; color: #efe5db; margin-bottom: 14px; font-weight: 700; }
+    .footer-col a, .footer-col li { display: block; font-size: 13px; color: #a99d92; margin-bottom: 9px; transition: color 0.2s; }
+    .footer-col a:hover { color: #f3ddc9; }
+    .footer-bottom {
+      margin-top: 38px; padding-top: 20px; border-top: 1px solid rgba(255,255,255,0.1);
+      display: flex; flex-wrap: wrap; gap: 12px 24px; justify-content: space-between;
+      font-size: 11.8px; color: #8d8177;
+    }
+    .footer-bottom .legal { display: flex; gap: 16px; flex-wrap: wrap; }
+
+    /* ---------- Back to top ---------- */
+    .to-top {
+      position: fixed; right: 20px; bottom: 24px; z-index: 70;
+      width: 46px; height: 46px; border-radius: 50%; border: 1px solid var(--line);
+      background: #fff; color: var(--accent-deep); display: grid; place-items: center;
+      box-shadow: var(--shadow); opacity: 0; pointer-events: none; transform: translateY(10px);
+      transition: opacity 0.25s, transform 0.25s;
+    }
+    .to-top.show { opacity: 1; pointer-events: auto; transform: translateY(0); }
+    .to-top:hover { background: var(--accent-soft); }
+
+    /* ---------- Modal / Toast ---------- */
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(40, 30, 22, 0.5); z-index: 100;
+      display: none; align-items: center; justify-content: center; padding: 20px;
+      backdrop-filter: blur(3px);
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: #fff; border-radius: var(--radius-lg); max-width: 520px; width: 100%;
+      padding: 28px; position: relative; box-shadow: 0 30px 60px -20px rgba(0,0,0,0.45);
+      max-height: 88vh; overflow: auto;
+    }
+    .modal h3 { font-size: 20px; margin-bottom: 10px; }
+    .modal p { font-size: 14px; color: var(--ink-soft); margin-bottom: 16px; }
+    .modal-close {
+      position: absolute; top: 14px; right: 14px; width: 34px; height: 34px; border-radius: 50%;
+      border: 1px solid var(--line); background: #fff; font-size: 17px; line-height: 1; color: var(--muted);
+    }
+    .modal-close:hover { color: var(--ink); border-color: var(--accent); }
+    .field-row { margin-bottom: 14px; }
+    .field-row label { display: block; font-size: 12.5px; font-weight: 700; margin-bottom: 6px; color: var(--ink-soft); }
+    .field-row input, .field-row textarea, .field-row select {
+      width: 100%; border: 1px solid var(--line); border-radius: var(--radius-sm);
+      padding: 10px 13px; font-size: 14px; font-family: inherit; background: var(--paper); color: var(--ink);
+      outline: none; transition: border-color 0.2s;
+    }
+    .field-row input:focus, .field-row textarea:focus, .field-row select:focus { border-color: var(--accent); background: #fff; }
+    .field-row textarea { min-height: 96px; resize: vertical; }
+    .modal .btn { width: 100%; }
+    .toast {
+      position: fixed; left: 50%; bottom: 34px; transform: translate(-50%, 18px);
+      background: #2e2823; color: #fbf3ea; padding: 11px 22px; border-radius: 999px;
+      font-size: 13px; font-weight: 600; z-index: 120; opacity: 0; pointer-events: none;
+      transition: opacity 0.25s, transform 0.25s; box-shadow: 0 16px 30px -14px rgba(0,0,0,0.5);
+      max-width: 86vw; text-align: center;
+    }
+    .toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+    /* ---------- Responsive ---------- */
+    @media (max-width: 1020px) {
+      .hero-grid { grid-template-columns: minmax(0,1fr); gap: 34px; }
+      .focus-grid, .story-grid, .split-grid { grid-template-columns: minmax(0,1fr); }
+      .story-visual { position: static; }
+      .quote-grid { grid-template-columns: repeat(2, minmax(0,1fr)); }
+      .footer-grid { grid-template-columns: repeat(2, minmax(0,1fr)); }
+    }
+    @media (max-width: 860px) {
+      .nav {
+        position: absolute; top: 100%; left: 0; right: 0;
+        background: var(--paper); border-bottom: 1px solid var(--line);
+        flex-direction: column; align-items: stretch; gap: 0; padding: 8px 24px 16px;
+        display: none; box-shadow: var(--shadow);
+      }
+      .nav.open { display: flex; }
+      .nav a { padding: 12px 0; border-bottom: 1px dashed var(--line); }
+      .nav a:last-child { border-bottom: 0; }
+      .navbar-toggle { display: flex; }
+      .search { width: 190px; }
+      .header-tools .btn-primary { display: none; }
+      .site-header .wrap { position: relative; }
+    }
+    @media (max-width: 720px) {
+      .wrap { padding: 0 18px; }
+      .video-list, .authors-grid, .quote-grid, .partner-grid { grid-template-columns: minmax(0,1fr); }
+      .hero-stats { gap: 10px; }
+      .hero { padding: 36px 0 20px; }
+      .section { padding: 48px 0; }
+      .announce .wrap { gap: 8px 12px; }
+      .announce p { flex: 1 1 100%; font-size: 12.2px; }
+      .search { display: none; }
+      .footer-grid { grid-template-columns: minmax(0,1fr); gap: 26px; }
+      .hero-actions .btn { flex: 1 1 auto; }
+    }
+    @media (max-width: 420px) {
+      .author-card { flex-direction: column; gap: 12px; }
+      .side-item { flex-direction: column; }
+      .side-thumb { width: 100%; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+      html { scroll-behavior: auto; }
+    }
+  </style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+
+  <!-- Sticky announcement + header -->
+  <div class="sticky-shell">
+    <div class="announce" role="region" aria-label="站内公告">
+      <div class="wrap">
+        <span class="announce-tag"><span class="dot"></span>官方发布</span>
+        <p>「慢叙·冬季生活影像季」今日上线 12 支原创短片；创作者扶持计划第 3 期开放报名，投稿截止 12 月 18 日。</p>
+        <a href="#creators">查看报名细则 →</a>
+      </div>
+    </div>
+
+    <header class="site-header">
+      <div class="wrap">
+        <a class="brand" href="#top" aria-label="慢叙官网首页">
+          <span class="brand-mark" aria-hidden="true">叙</span>
+          <span>
+            <span class="brand-name">慢叙</span>
+            <span class="brand-sub">MANXU STUDIO</span>
+          </span>
+        </a>
+
+        <nav class="nav" id="mainNav" aria-label="主导航">
+          <a href="#focus">焦点影像</a>
+          <a href="#videos">视频社区</a>
+          <a href="#story">关键词解析</a>
+          <a href="#creators">创作者</a>
+          <a href="#voices">用户口碑</a>
+          <a href="#faq">帮助中心</a>
+        </nav>
+
+        <div class="header-tools">
+          <div class="tool-wrap">
+            <form class="search" id="searchForm" role="search" aria-label="站内搜索">
+              <input type="search" id="searchInput" placeholder="搜索慢生活影像 / 创作者" autocomplete="off" aria-label="搜索关键词">
+              <button type="submit" aria-label="搜索">
+                <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="7" cy="7" r="5" stroke="currentColor" stroke-width="1.8"/><path d="M11 11l3 3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+              </button>
+            </form>
+            <div class="search-result" id="searchResult" role="status" aria-live="polite"></div>
+          </div>
+          <button class="btn btn-primary" type="button" data-open="submitModal">我要投稿</button>
+          <button class="navbar-toggle" id="navToggle" aria-expanded="false" aria-controls="mainNav" aria-label="展开导航">
+            <span></span><span></span><span></span>
+          </button>
+        </div>
+      </div>
+    </header>
+  </div>
+
+  <main id="top">
+    <!-- Hero -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <span class="eyebrow">慢生活视频品牌官方网站</span>
+          <h1 id="hero-title">把日子过<em>慢</em>，也把生活认<em>真</em>拍下来</h1>
+          <p class="hero-lead">慢叙是一个专注「慢生活」原创高清影像的品牌官网与视频社区。我们记录手作、烹饪、阅读与日常里那些不被催促的时刻，让每一帧都成为值得信赖的生活切片。</p>
+          <p class="hero-intro">作为深耕慢生活垂直领域的视频品牌，慢叙坚持正版原创与品质优先，为创作者与企业搭建可持续运营的内容生态，陪伴用户在日常里找到温暖而真实的力量。</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#videos">进入视频社区</a>
+            <a class="btn btn-ghost" href="#story">了解品牌故事</a>
+            <a class="btn btn-ghost" href="#creators">创作者扶持</a>
+          </div>
+          <div class="hero-stats" aria-label="品牌核心数据">
+            <div>
+              <div class="stat-num">1,860+</div>
+              <div class="stat-label">原创慢生活短片</div>
+            </div>
+            <div>
+              <div class="stat-num">320 位</div>
+              <div class="stat-label">签约与入驻创作者</div>
+            </div>
+            <div>
+              <div class="stat-num">4,700 万</div>
+              <div class="stat-label">累计社区播放</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <figure class="hero-figure">
+            <svg viewBox="0 0 720 560" role="img" aria-label="清晨木窗边的手冲咖啡与摊开的书页，慢生活主视觉插画">
+              <defs>
+                <linearGradient id="heroBg" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stop-color="#f6ede2"/>
+                  <stop offset="0.55" stop-color="#e9d6bf"/>
+                  <stop offset="1" stop-color="#d3b89b"/>
+                </linearGradient>
+                <linearGradient id="windowLight" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="#fff8ec"/>
+                  <stop offset="1" stop-color="#f3d9bb"/>
+                </linearGradient>
+              </defs>
+              <rect width="720" height="560" fill="url(#heroBg)"/>
+              <!-- window -->
+              <rect x="60" y="54" width="330" height="250" rx="12" fill="url(#windowLight)"/>
+              <line x1="225" y1="54" x2="225" y2="304" stroke="#c9ac8b" stroke-width="5"/>
+              <line x1="60" y1="179" x2="390" y2="179" stroke="#c9ac8b" stroke-width="5"/>
+              <circle cx="118" cy="104" r="24" fill="#f7dcae" opacity="0.85"/>
+              <path d="M78 262 Q160 230 200 258 Q250 222 372 252 L372 304 L78 304 Z" fill="#c3b09a" opacity="0.55"/>
+              <!-- table -->
+              <rect x="0" y="404" width="720" height="156" fill="#b9926c"/>
+              <rect x="0" y="404" width="720" height="12" fill="#a67f59"/>
+              <!-- book -->
+              <g transform="rotate(-4 420 400)">
+                <rect x="300" y="372" width="212" height="78" rx="5" fill="#fbf4e8" stroke="#d8c1a5" stroke-width="3"/>
+                <line x1="406" y1="376" x2="406" y2="446" stroke="#d8c1a5" stroke-width="3"/>
+                <line x1="324" y1="398" x2="386" y2="398" stroke="#c9b39a" stroke-width="4" stroke-linecap="round"/>
+                <line x1="324" y1="414" x2="376" y2="414" stroke="#d8c6b0" stroke-width="4" stroke-linecap="round"/>
+                <line x1="424" y1="398" x2="486" y2="398" stroke="#c9b39a" stroke-width="4" stroke-linecap="round"/>
+                <line x1="424" y1="414" x2="470" y2="414" stroke="#d8c6b0" stroke-width="4" stroke-linecap="round"/>
+              </g>
+              <!-- cup -->
+              <g>
+                <ellipse cx="212" cy="452" rx="66" ry="16" fill="#a37f5d" opacity="0.35"/>
+                <path d="M156 392 h112 l-12 62 a20 20 0 0 1 -20 16 h-48 a20 20 0 0 1 -20 -16 Z" fill="#fdf7ef" stroke="#d6bda3" stroke-width="4"/>
+                <path d="M268 408 q34 0 30 28 q-4 24 -34 20" fill="none" stroke="#d6bda3" stroke-width="4" stroke-linecap="round"/>
+                <ellipse cx="212" cy="396" rx="56" ry="13" fill="#8b5e3c"/>
+                <ellipse cx="212" cy="396" rx="46" ry="9" fill="#5e3a22"/>
+                <path d="M196 366 q-8 -18 4 -30 M220 366 q10 -20 0 -34" stroke="#e3cfb8" stroke-width="4" fill="none" stroke-linecap="round" opacity="0.8"/>
+              </g>
+              <!-- plant -->
+              <g>
+                <path d="M580 404 l-14 -76 h88 l-14 76 Z" fill="#a97650"/>
+                <path d="M626 328 q-30 -52 4 -84 q30 40 -4 84 Z" fill="#7d916f"/>
+                <path d="M622 328 q22 -44 58 -44 q-10 42 -58 44 Z" fill="#97a98b"/>
+                <path d="M624 330 q-40 -20 -46 -58 q38 8 46 58 Z" fill="#6f8466"/>
+              </g>
+              <!-- light dust -->
+              <circle cx="480" cy="150" r="4" fill="#fff5e4" opacity="0.8"/>
+              <circle cx="520" cy="196" r="3" fill="#fff5e4" opacity="0.7"/>
+              <circle cx="450" cy="228" r="2.6" fill="#fff5e4" opacity="0.6"/>
+            </svg>
+          </figure>
+          <div class="hero-badge"><span class="pulse"></span>本周更新 · 冬季生活影像季</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Focus content -->
+    <section class="section" id="focus" aria-labelledby="focus-title">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">焦点影像 · 编辑精选</span>
+            <h2 id="focus-title">慢生活社区本周重点推荐</h2>
+            <p>由慢叙编辑部与社区共同选出，聚焦真实、温暖、可复现的日常经验，代表平台精品内容的当下方向。</p>
+          </div>
+          <a class="link-more" href="#videos">查看全部视频 →</a>
+        </div>
+
+        <div class="focus-grid">
+          <article class="focus-main">
+            <div class="focus-media">
+              <svg viewBox="0 0 640 360" role="img" aria-label="周末厨房窗边陶锅慢炖的番茄浓汤与木质台面特写">
+                <defs>
+                  <linearGradient id="kitchenBg" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0" stop-color="#f1e6d6"/>
+                    <stop offset="1" stop-color="#dcc4a5"/>
+                  </linearGradient>
+                </defs>
+                <rect width="640" height="360" fill="url(#kitchenBg)"/>
+                <rect x="0" y="252" width="640" height="108" fill="#a87d54"/>
+                <rect x="0" y="252" width="640" height="9" fill="#8f6741"/>
+                <rect x="48" y="34" width="200" height="150" rx="8" fill="#f7ead6"/>
+                <line x1="148" y1="34" x2="148" y2="184" stroke="#d8bc9c" stroke-width="4"/>
+                <line x1="48" y1="109" x2="248" y2="109" stroke="#d8bc9c" stroke-width="4"/>
+                <!-- pot -->
+                <g>
+                  <ellipse cx="388" cy="272" rx="132" ry="26" fill="#8a6844" opacity="0.35"/>
+                  <path d="M268 196 h240 l-16 70 a24 24 0 0 1 -24 18 h-160 a24 24 0 0 1 -24 -18 Z" fill="#cd7a4e"/>
+                  <path d="M268 196 h240 l-6 26 h-228 Z" fill="#b5643a"/>
+                  <ellipse cx="388" cy="196" rx="120" ry="30" fill="#e0925f"/>
+                  <ellipse cx="388" cy="196" rx="100" ry="22" fill="#cf6a37"/>
+                  <circle cx="352" cy="192" r="9" fill="#e9b07a"/>
+                  <circle cx="412" cy="200" r="7" fill="#f0c08b"/>
+                  <path d="M300 156 q14 -30 0 -54 M388 150 q16 -34 0 -60 M470 158 q-12 -30 2 -54" stroke="#e8d7c2" stroke-width="6" fill="none" stroke-linecap="round" opacity="0.85"/>
+                  <rect x="500" y="216" width="96" height="10" rx="5" fill="#8a5c38"/>
+                </g>
+                <!-- herbs / board -->
+                <g>
+                  <rect x="60" y="214" width="150" height="40" rx="6" fill="#d9b98f"/>
+                  <circle cx="96" cy="234" r="7" fill="#7d916f"/>
+                  <circle cx="118" cy="230" r="6" fill="#93a584"/>
+                  <ellipse cx="144" cy="236" rx="10" ry="6" fill="#b5653c"/>
+                </g>
+                <circle cx="560" cy="96" r="26" fill="#f5e4ca" opacity="0.9"/>
+              </svg>
+            </div>
+            <div class="focus-body">
+              <span class="tag">人炖汤 · 日常记录</span>
+              <h3>一锅番茄浓汤的慢火四十分钟：从备料到收汁的完整记录</h3>
+              <p>不带旁白的厨房长镜头。作者用固定机位记录周末午后的一锅汤：番茄去皮、洋葱炒软、小火慢炖到汤汁挂勺。片中附有可打印的采购清单与火候对照表，评论区已有 400 多人上传了自己的成品。</p>
+              <div class="meta-row">
+                <span class="avatar-xs" aria-hidden="true">林</span>
+                <span>林间小灶 · 慢生活创作者</span>
+                <span>· 28.4 万播放</span>
+                <div class="actions">
+                  <button class="act" type="button" data-like aria-pressed="false">♡ <span class="like-num">1,204</span></button>
+                  <button class="act" type="button" data-fav aria-pressed="false">☆ 收藏</button>
+                  <button class="act" type="button" data-copy>⧉ 分享</button>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <div class="focus-side">
+            <article class="side-item">
+              <div class="side-thumb">
+                <svg viewBox="0 0 200 125" role="img" aria-label="阳台上晾晒的手工陶杯与晨光">
+                  <rect width="200" height="125" fill="#e8ddcd"/>
+                  <rect y="86" width="200" height="39" fill="#b79a78"/>
+                  <rect x="26" y="20" width="60" height="52" rx="4" fill="#f6ead7"/>
+                  <circle cx="152" cy="42" r="20" fill="#d8b995"/>
+                  <path d="M120 86 h44 l-6 26 h-32 Z" fill="#c98a5f"/>
+                  <ellipse cx="142" cy="86" rx="22" ry="6" fill="#a9633a"/>
+                  <path d="M70 86 h26 l-4 20 h-18 Z" fill="#9aa88f"/>
+                </svg>
+              </div>
+              <div class="side-info">
+                <h3>陶杯从泥到釉：我在阳台做了一只杯子</h3>
+                <p>手作 DIY · 拉坯、修坯、上釉与烧制的全过程拆解。</p>
+                <div class="meta-mini"><span>6.2 万播放</span><span>收藏 913</span></div>
+              </div>
+            </article>
+
+            <article class="side-item">
+              <div class="side-thumb">
+                <svg viewBox="0 0 200 125" role="img" aria-label="旧城区骑楼下的自行车与晨雾街道">
+                  <rect width="200" height="125" fill="#dbe3e6"/>
+                  <rect y="92" width="200" height="33" fill="#9aa7a9"/>
+                  <rect x="20" y="30" width="52" height="62" fill="#c7cfc9"/>
+                  <rect x="128" y="22" width="46" height="70" fill="#bdc7c1"/>
+                  <circle cx="88" cy="86" r="14" fill="none" stroke="#5c6a6b" stroke-width="4"/>
+                  <circle cx="126" cy="86" r="14" fill="none" stroke="#5c6a6b" stroke-width="4"/>
+                  <path d="M88 86 l18 -22 h20 M106 64 l14 22 M106 64 l-4 -12" stroke="#5c6a6b" stroke-width="3.5" fill="none"/>
+                </svg>
+              </div>
+              <div class="side-info">
+                <h3>清晨六点的旧城：一条街的慢醒过程</h3>
+                <p>城市探索 · 无旁白环境声，记录街巷苏醒的 18 分钟。</p>
+                <div class="meta-mini"><span>9.8 万播放</span><span>点赞 2,310</span></div>
+              </div>
+            </article>
+
+            <article class="side-item">
+              <div class="side-thumb">
+                <svg viewBox="0 0 200 125" role="img" aria-label="落地灯下摊开的笔记本与铅笔">
+                  <rect width="200" height="125" fill="#efe3d4"/>
+                  <rect y="98" width="200" height="27" fill="#a98a67"/>
+                  <rect x="36" y="70" width="128" height="30" rx="4" fill="#fbf5ea" transform="rotate(-3 100 85)"/>
+                  <line x1="52" y1="80" x2="140" y2="77" stroke="#c7b193" stroke-width="3" stroke-linecap="round"/>
+                  <line x1="52" y1="90" x2="124" y2="87" stroke="#d8c7b0" stroke-width="3" stroke-linecap="round"/>
+                  <path d="M150 44 v40" stroke="#b5653c" stroke-width="4" stroke-linecap="round"/>
+                  <circle cx="150" cy="38" r="7" fill="#d8a15f"/>
+                  <circle cx="46" cy="38" r="20" fill="#f7e9d2" opacity="0.9"/>
+                </svg>
+              </div>
+              <div class="side-info">
+                <h3>每天写满一页：低成本的读书仪式感</h3>
+                <p>经验分享 · 选书、摘抄与复盘模板，附可下载清单。</p>
+                <div class="meta-mini"><span>5.1 万播放</span><span>收藏 1,088</span></div>
+              </div>
+            </article>
+
+            <article class="side-item">
+              <div class="side-thumb">
+                <svg viewBox="0 0 200 125" role="img" aria-label="窗台上一盆薄荷与雾中远山">
+                  <rect width="200" height="125" fill="#d9e2dc"/>
+                  <path d="M0 84 q52 -28 96 -6 q46 22 104 -8 v55 H0 Z" fill="#a9b7a4"/>
+                  <rect y="102" width="200" height="23" fill="#7d8c79"/>
+                  <path d="M64 94 l-8 -42 h44 l-8 42 Z" fill="#b3855f"/>
+                  <path d="M78 52 q-16 -26 2 -42 q16 20 -2 42 Z" fill="#7f9575"/>
+                  <path d="M80 52 q16 -20 34 -20 q-6 22 -34 20 Z" fill="#96ab8c"/>
+                </svg>
+              </div>
+              <div class="side-info">
+                <h3>把阳台改成三平米小花园的第 90 天</h3>
+                <p>生活方式 · 光照、浇水与过冬的实测记录。</p>
+                <div class="meta-mini"><span>7.7 万播放</span><span>点赞 1,760</span></div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Video community -->
+    <section class="section video-band" id="videos" aria-labelledby="videos-title">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">视频社区 · 热门更新</span>
+            <h2 id="videos-title">慢生活视频社区的持续活力</h2>
+            <p>来自创作者的真实更新，覆盖教程干货、深度测评与生活记录。每一条都可收藏、可评论、可分享，构成平台稳定运转的内容生态。</p>
+          </div>
+          <a class="link-more" href="#creators">成为创作者 →</a>
+        </div>
+
+        <div class="video-list">
+          <article class="video-card">
+            <span class="tag sage">教程干货</span>
+            <h3>咖啡手冲的水温对照实验：85℃ 到 96℃ 到底差在哪</h3>
+            <p>用六只同批次豆子做横向对照，记录酸感、甜感与余韵变化，并给出家用器具的替代方案。</p>
+            <div class="video-meta"><span>作者 · 阿核桃</span><span>播放 12.3 万</span><span>点赞 3,410</span></div>
+            <div class="video-foot">
+              <span class="who"><span class="avatar-xs" aria-hidden="true" style="width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:#d8c8b5;font-size:11px;font-weight:800;">核</span>阿核桃</span>
+              <div class="actions">
+                <button class="act" type="button" data-like aria-pressed="false">♡ <span class="like-num">3,410</span></button>
+                <button class="act" type="button" data-fav aria-pressed="false">☆ 收藏</button>
+                <button class="act" type="button" data-copy>⧉ 分享</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="video-card">
+            <span class="tag">深度测评</span>
+            <h3>三款百元手磨横向测评：出粉均匀度与手感谁更稳</h3>
+            <p>连续 15 天日常使用，从调节精度、研磨效率到清理便利性逐项打分，附购买决策表。</p>
+            <div class="video-meta"><span>作者 · 慢半拍实验室</span><span>播放 8.9 万</span><span>点赞 2,204</span></div>
+            <div class="video-foot">
+              <span class="who"><span class="avatar-xs" aria-hidden="true" style="width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:#c5cfbe;font-size:11px;font-weight:800;">慢</span>慢半拍实验室</span>
+              <div class="actions">
+                <button class="act" type="button" data-like aria-pressed="false">♡ <span class="like-num">2,204</span></button>
+                <button class="act" type="button" data-fav aria-pressed="false">☆ 收藏</button>
+                <button class="act" type="button" data-copy>⧉ 分享</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="video-card">
+            <span class="tag sage">人物访谈</span>
+            <h3>辞职做陶三年后：一位手作人的收入、节奏与自我怀疑</h3>
+            <p>40 分钟深度对谈，谈订单与创作的平衡、学徒期的经济压力，以及如何把节奏调回自己能承受的速度。</p>
+            <div class="video-meta"><span>作者 · 晚风访谈录</span><span>播放 6.6 万</span><span>点赞 1,892</span></div>
+            <div class="video-foot">
+              <span class="who"><span class="avatar-xs" aria-hidden="true" style="width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:#c9b5a0;font-size:11px;font-weight:800;">晚</span>晚风访谈录</span>
+              <div class="actions">
+                <button class="act" type="button" data-like aria-pressed="false">♡ <span class="like-num">1,892</span></button>
+                <button class="act" type="button" data-fav aria-pressed="false">☆ 收藏</button>
+                <button class="act" type="button" data-copy>⧉ 分享</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="video-card">
+            <span class="tag">治愈影像</span>
+            <h3>雨天读书的四个小时：只有翻页与雨声</h3>
+            <p>无解说、无配乐，固定机位记录窗边阅读片段，适合作为工作或睡前的背景影像。</p>
+            <div class="video-meta"><span>作者 · 迟页</span><span>播放 15.2 万</span><span>点赞 4,102</span></div>
+            <div class="video-foot">
+              <span class="who"><span class="avatar-xs" aria-hidden="true" style="width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:#b7c2cb;font-size:11px;font-weight:800;">迟</span>迟页</span>
+              <div class="actions">
+                <button class="act" type="button" data-like aria-pressed="false">♡ <span class="like-num">4,102</span></button>
+                <button class="act" type="button" data-fav aria-pressed="false">☆ 收藏</button>
+                <button class="act" type="button" data-copy>⧉ 分享</button>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Brand story + keyword interpretation -->
+    <section class="section" id="story" aria-labelledby="story-title">
+      <div class="wrap story-grid">
+        <div class="story-copy">
+          <span class="eyebrow">品牌故事 · 深度解析</span>
+          <h2 id="story-title">慢生活不是慢下来，而是把注意力还给自己</h2>
+          <p>慢叙从一间不足二十平米的剪辑工作室起步。2019 年，我们拍下第一条关于「把晚餐做完再洗碗」的长镜头，没想到收到大量留言：原来有人和自己一样，愿意为一件小事多花二十分钟。此后，慢叙逐步建立签约创作者机制、上线高清原创片库，并开放企业合作通道，把「慢生活」从一个模糊的生活态度，做成可持续运营的垂直内容品牌。</p>
+          <p>作为慢生活视频品牌的官方网站，慢叙坚持三件事：原创首发、正版授权、品质把关。我们不追逐瞬时热点，更愿意把镜头留给可复现的经验与可被信任的日常，让每一位用户都能在这里找到陪伴感与行动力。</p>
+
+          <div class="kw-parse">
+            <div class="parse-block">
+              <h3><span class="num">壹</span>慢生活的关键词解析：从时间感到可被实践的经验</h3>
+              <p>在慢叙的内容体系里，「慢生活」并不是速度上的拖延，而是一种注意力分配方式。它意味着在做饭时认真处理每一颗番茄，在走路时留意街角的光线，在整理房间时辨认哪些物品真正被使用。围绕这个判断，我们把平台内容划分为记录、教程、测评、访谈四条主线：记录负责保留真实，教程负责降低门槛，测评负责提供决策依据，访谈负责呈现选择背后的代价。四条主线互相引用，形成可以沿着一条视频走向更多内容的路径，也让慢生活视频社区具备持续更新的能力。对于刚接触慢生活的用户，我们建议先从「十分钟可完成」的教程看起；对于已有习惯的用户，深度访谈与幕后记录会更有共鸣。</p>
+            </div>
+            <div class="parse-block">
+              <h3><span class="num">贰</span>平台如何筛选与打磨慢生活精品内容</h3>
+              <p>慢叙的选题会每月固定召开，由编辑、签约创作者与社区代表共同参与。一条视频进入「精品内容」序列前，需要通过三轮打磨：第一轮看选题是否具体，能否用一句话讲清「看完能做什么」；第二轮看拍摄是否真实，是否保留必要的环境声与失败过程，而不是剪成完美样板；第三轮看信息是否可靠，涉及器具、食材、植物养护等实用内容时，需要提供可复核的参数与来源。通过这些环节，慢生活视频社区逐步积累起值得信赖的口碑。我们也会把用户的纠错留言纳入复审，被采纳的修正会以官方发布的形式更新在视频简介中，保证内容生态的长期健康。</p>
+            </div>
+            <div class="parse-block">
+              <h3><span class="num">叁</span>创作者生态与社区温度：让慢生活被更多人看见</h3>
+              <p>慢叙目前有 320 位签约与入驻创作者，其中三分之二来自非一线城市。我们为新人提供拍摄模板、器材借用与基础剪辑辅导，并通过「慢叙创作者扶持计划」提供流量与制作补贴。社区层面，平台设置了慢生活话题标签、同好小组与线下共学活动，鼓励用户上传自己的实践，而不是只做观众。对企业与品牌伙伴，慢叙提供定制化的慢生活影像方案与官方发布通道，帮助合作方以更真实的方式进入用户日常。我们相信，慢生活视频品牌的竞争力最终来自社区温度：真实、温暖、包容，让不同节奏的人都能找到自己的位置。</p>
+            </div>
+            <div class="parse-block">
+              <h3><span class="num">肆</span>展望：把慢生活做成可持续的内容生态</h3>
+              <p>接下来一年，慢叙会继续深耕慢生活垂直领域：扩建线下拍摄空间，上线创作者作品年展，完善用户投稿与评审机制，并尝试把优质慢生活影像整理成可公开查阅的生活方法档案。我们也会在内容中保留更多元的声音——独居、亲子、合租、返乡，不同生活状态都值得被认真记录。对慢叙而言，官方网站不只是品牌门面，更是用户与创作者之间持续对话的窗口；每一次上传、收藏与留言，都是这个内容生态继续生长的原因。</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="story-visual">
+          <figure class="story-figure">
+            <svg viewBox="0 0 560 400" role="img" aria-label="慢叙工作室里并排的剪辑台与绿植，暖光下的小型创作空间">
+              <defs>
+                <linearGradient id="studioBg" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stop-color="#f4ece1"/>
+                  <stop offset="1" stop-color="#dcc9b2"/>
+                </linearGradient>
+              </defs>
+              <rect width="560" height="400" fill="url(#studioBg)"/>
+              <rect y="300" width="560" height="100" fill="#a9835f"/>
+              <rect y="300" width="560" height="8" fill="#8f6a48"/>
+              <!-- desk -->
+              <rect x="54" y="238" width="452" height="14" rx="6" fill="#8f6a48"/>
+              <rect x="72" y="252" width="14" height="52" fill="#7b5a3c"/>
+              <rect x="474" y="252" width="14" height="52" fill="#7b5a3c"/>
+              <!-- monitor -->
+              <g>
+                <rect x="132" y="128" width="196" height="112" rx="9" fill="#4d4a45"/>
+                <rect x="142" y="138" width="176" height="86" rx="4" fill="#d8e0d2"/>
+                <rect x="152" y="150" width="74" height="46" rx="3" fill="#a9b8a0"/>
+                <rect x="234" y="150" width="70" height="18" rx="3" fill="#c2cdba"/>
+                <rect x="234" y="176" width="70" height="8" rx="3" fill="#c2cdba"/>
+                <rect x="234" y="190" width="48" height="8" rx="3" fill="#c2cdba"/>
+                <rect x="214" y="240" width="34" height="12" rx="3" fill="#4d4a45"/>
+              </g>
+              <!-- chair -->
+              <g>
+                <rect x="366" y="196" width="84" height="14" rx="6" fill="#c98c62"/>
+                <rect x="372" y="210" width="10" height="84" fill="#8f6a48"/>
+                <rect x="432" y="210" width="10" height="84" fill="#8f6a48"/>
+                <rect x="366" y="160" width="14" height="46" rx="6" fill="#c98c62"/>
+              </g>
+              <!-- plant -->
+              <g>
+                <path d="M446 300 l-12 -58 h52 l-12 58 Z" fill="#a97650"/>
+                <path d="M470 242 q-24 -42 4 -68 q22 36 -4 68 Z" fill="#7f9575"/>
+                <path d="M472 244 q20 -34 48 -32 q-8 36 -48 32 Z" fill="#96ab8c"/>
+              </g>
+              <!-- lamp -->
+              <g>
+                <path d="M86 128 v112" stroke="#8f6a48" stroke-width="6" stroke-linecap="round"/>
+                <path d="M52 128 h68 l-10 -26 h-48 Z" fill="#e0b07a"/>
+                <circle cx="86" cy="126" r="12" fill="#f7d9a6" opacity="0.7"/>
+              </g>
+              <circle cx="330" cy="72" r="26" fill="#f6e2c4" opacity="0.85"/>
+            </svg>
+          </figure>
+
+          <div class="topic-list" aria-label="慢叙专题企划">
+            <div class="topic-item">
+              <span class="badge-num">01</span>
+              <div>
+                <h3>冬季生活影像季</h3>
+                <p>已更新 12 条 · 记录冬季里的热汤、厚袜与长夜阅读。</p>
+              </div>
+            </div>
+            <div class="topic-item">
+              <span class="badge-num">02</span>
+              <div>
+                <h3>小空间改造计划</h3>
+                <p>连载中 · 聚焦租房阳台、厨房角落与书桌收纳。</p>
+              </div>
+            </div>
+            <div class="topic-item">
+              <span class="badge-num">03</span>
+              <div>
+                <h3>创作者的第一次投稿</h3>
+                <p>新人专题 · 编辑逐条点评，展示投稿到上线的过程。</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Creators -->
+    <section class="section" id="creators" aria-labelledby="creators-title">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">创作者矩阵 · 持续陪伴</span>
+            <h2 id="creators-title">慢生活视频社区的创作者们</h2>
+            <p>他们用镜头记录真实日常，也把经验整理成可复用的方法。慢叙为创作者提供流量扶持、拍摄器材与官方发布通道。</p>
+          </div>
+          <button class="btn btn-primary btn-sm" type="button" data-open="submitModal">申请加入</button>
+        </div>
+
+        <div class="authors-grid">
+          <article class="author-card">
+            <div class="author-avatar a1" aria-hidden="true">林</div>
+            <div class="author-main">
+              <h3>林间小灶 <span class="field">美食烹饪</span></h3>
+              <div class="author-stats"><span>作品 <b>86</b></span><span>粉丝 <b>21.4 万</b></span></div>
+              <p>做过八年餐厅后厨，现在只拍家常菜。擅长把复杂菜拆成可复现的步骤，坚持保留失败过程，让「慢生活做饭」真正落地。每周三更新，已连续更新 142 周。</p>
+              <button class="author-more" type="button" data-author="林间小灶">查看作者主页 →</button>
+            </div>
+          </article>
+
+          <article class="author-card">
+            <div class="author-avatar a2" aria-hidden="true">叶</div>
+            <div class="author-main">
+              <h3>迟页 <span class="field">读书 · 治愈影像</span></h3>
+              <div class="author-stats"><span>作品 <b>54</b></span><span>粉丝 <b>13.8 万</b></span></div>
+              <p>出版社编辑，业余拍摄无解说阅读影像。相信安静本身有内容，愿意花四小时只录翻页声。作品常被用作工作背景，也参与慢叙「阅读季」企划的策划与选书。</p>
+              <button class="author-more" type="button" data-author="迟页">查看作者主页 →</button>
+            </div>
+          </article>
+
+          <article class="author-card">
+            <div class="author-avatar a3" aria-hidden="true">陶</div>
+            <div class="author-main">
+              <h3>阿核桃 <span class="field">手作DIY · 咖啡</span></h3>
+              <div class="author-stats"><span>作品 <b>112</b></span><span>粉丝 <b>18.6 万</b></span></div>
+              <p>陶瓷工作室主理人，习惯用对照实验的方式聊器具。从手冲水温到拉坯收缩率，喜欢给出可验证的数据。慢叙创作者扶持计划第一期成员，现负责手作栏目的选题共建。</p>
+              <button class="author-more" type="button" data-author="阿核桃">查看作者主页 →</button>
+            </div>
+          </article>
+
+          <article class="author-card">
+            <div class="author-avatar a4" aria-hidden="true">城</div>
+            <div class="author-main">
+              <h3>慢半拍实验室 <span class="field">深度测评 · 行业观察</span></h3>
+              <div class="author-stats"><span>作品 <b>47</b></span><span>粉丝 <b>9.2 万</b></span></div>
+              <p>三人小团队，专注家居与厨房小物的长期测评。不接单条软广，所有样品自购或匿名采购。擅长用三个月以上的使用周期看一件物品，为慢生活社区提供更可靠的购买参考。</p>
+              <button class="author-more" type="button" data-author="慢半拍实验室">查看作者主页 →</button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="section testimonials" id="voices" aria-labelledby="voices-title">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">用户口碑 · 真实反馈</span>
+            <h2 id="voices-title">来自慢生活视频社区的声音</h2>
+            <p>不同城市、不同节奏的用户，在这里留下他们与慢叙相处的片段。</p>
+          </div>
+        </div>
+
+        <div class="quote-grid">
+          <article class="quote-card">
+            <p>跟着林间小灶的番茄浓汤做了三次，前两次都偏酸，第三次按视频里的收汁对照表调整才成功。喜欢这种把失败也剪进去的教程。</p>
+            <div class="quote-who"><span class="qw-avatar" style="background:#b98a63;" aria-hidden="true">周</span><div><div class="qw-name">周页</div><div class="qw-tag">杭州 · 社区用户</div></div></div>
+          </article>
+
+          <article class="quote-card">
+            <p>作为一个每天加班的人，迟页的雨天读书影像几乎是我的睡前固定节目。没有解说这一点太重要了，不会被打断。</p>
+            <div class="quote-who"><span class="qw-avatar" style="background:#8a9a84;" aria-hidden="true">李</span><div><div class="qw-name">李迟</div><div class="qw-tag">深圳 · 社区用户</div></div></div>
+          </article>
+
+          <article class="quote-card">
+            <p>慢半拍实验室的三款手磨测评帮我省了两次踩坑。数据不堆砌，最后给的决策表很实用，这是我愿意信任这个平台的原因。</p>
+            <div class="quote-who"><span class="qw-avatar" style="background:#9a8db0;" aria-hidden="true">彭</span><div><div class="qw-name">彭一禾</div><div class="qw-tag">成都 · 咖啡爱好者</div></div></div>
+          </article>
+
+          <article class="quote-card">
+            <p>第一次投稿就被编辑逐条回复，指出了收音和字幕的问题。虽然片子没上线，但我知道问题在哪了，下个月继续投。</p>
+            <div class="quote-who"><span class="qw-avatar" style="background:#b5886a;" aria-hidden="true">顾</span><div><div class="qw-name">顾小满</div><div class="qw-tag">合肥 · 新人创作者</div></div></div>
+          </article>
+
+          <article class="quote-card">
+            <p>家里有小孩，很难看长视频。慢叙的十分钟教程刚好，周末和孩子一起做陶杯，算是我家固定的家庭活动了。</p>
+            <div class="quote-who"><span class="qw-avatar" style="background:#a9b5c0;" aria-hidden="true">何</span><div><div class="qw-name">何女士</div><div class="qw-tag">南京 · 社区用户</div></div></div>
+          </article>
+
+          <article class="quote-card">
+            <p>喜欢这里没有夸张的封面和标题。看完一条视频真的有收获，而不是被情绪带着走。希望慢叙一直保持这个调性。</p>
+            <div class="quote-who"><span class="qw-avatar" style="background:#b0907c;" aria-hidden="true">郑</span><div><div class="qw-name">郑舟</div><div class="qw-tag">北京 · 社区用户</div></div></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- News + partners -->
+    <section class="section" id="updates" aria-labelledby="updates-title">
+      <div class="wrap split-grid">
+        <div>
+          <div class="section-head" style="margin-bottom:22px;">
+            <div>
+              <span class="eyebrow">企业动态 · 官方发布</span>
+              <h2 id="updates-title" style="font-size:26px;">慢叙近期的更新与计划</h2>
+            </div>
+          </div>
+          <div class="news-list">
+            <article class="news-item">
+              <span class="news-date">2026.11.20</span>
+              <div>
+                <h3>冬季生活影像季上线，12 支原创短片同步首播</h3>
+                <p>围绕热饮、阅读与居家整理三个主题，官方发布高清片源并开放社区二次剪辑授权。</p>
+              </div>
+            </article>
+            <article class="news-item">
+              <span class="news-date">2026.11.08</span>
+              <div>
+                <h3>创作者扶持计划第 3 期开放报名</h3>
+                <p>面向慢生活垂类创作者，提供制作补贴、器材借用与编辑一对一审片。</p>
+              </div>
+            </article>
+            <article class="news-item">
+              <span class="news-date">2026.10.26</span>
+              <div>
+                <h3>慢叙与三家生活方式品牌达成内容合作</h3>
+                <p>合作内容将以官方发布形式标注，所有推荐仍遵循平台独立的测评标准。</p>
+              </div>
+            </article>
+            <article class="news-item">
+              <span class="news-date">2026.10.12</span>
+              <div>
+                <h3>站内搜索上线标签筛选，查找教程更直接</h3>
+                <p>支持按「教程 / 测评 / 访谈 / 记录」筛选，并记住最近浏览偏好。</p>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <div>
+          <div class="section-head" style="margin-bottom:22px;">
+            <div>
+              <span class="eyebrow">合作品牌 · 内容伙伴</span>
+              <h2 style="font-size:26px;">与我们同行的品牌伙伴</h2>
+            </div>
+          </div>
+          <div class="partner-grid">
+            <div class="partner"><span class="p-mark" aria-hidden="true">木</span>木野家居</div>
+            <div class="partner"><span class="p-mark" aria-hidden="true">拾</span>拾光咖啡</div>
+            <div class="partner"><span class="p-mark" aria-hidden="true">纸</span>纸间书房</div>
+            <div class="partner"><span class="p-mark" aria-hidden="true">土</span>土陶工坊</div>
+          </div>
+          <p style="font-size:13px;color:var(--muted);margin-top:16px;">合作内容标注清晰，慢叙保留独立评价权，与品牌伙伴共同维护真实可信的内容生态。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section" id="faq" aria-labelledby="faq-title">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">帮助中心 · 常见问题</span>
+            <h2 id="faq-title">关于慢叙官网与投稿</h2>
+            <p>以下问题整理自用户与创作者的常见咨询，若仍有疑问可通过投稿弹窗留言。</p>
+          </div>
+        </div>
+
+        <div class="faq-list">
+          <details class="faq" open>
+            <summary>慢叙是什么类型的平台？<span class="plus" aria-hidden="true">+</span></summary>
+            <p>慢叙是专注慢生活领域的视频品牌官方网站，提供原创高清短片、创作者社区与投稿通道。平台内容以真实记录和可复现经验为主，不追逐短时热点。</p>
+          </details>
+          <details class="faq">
+            <summary>如何向慢叙投稿？<span class="plus" aria-hidden="true">+</span></summary>
+            <p>点击页面上的「我要投稿」按钮，填写作品链接、主题与简介即可。编辑部会在 7 个工作日内回复，通过初审的作品会进入一对一改片沟通。</p>
+          </details>
+          <details class="faq">
+            <summary>平台对视频画质有要求吗？<span class="plus" aria-hidden="true">+</span></summary>
+            <p>建议 1080P 及以上，横竖屏不限。慢叙主推高清原创内容，同时更看重视听信息是否完整，手机拍摄只要声音清楚、画面稳定同样可以投稿。</p>
+          </details>
+          <details class="faq">
+            <summary>收藏和点赞需要登录吗？<span class="plus" aria-hidden="true">+</span></summary>
+            <p>浏览与搜索无需登录；点赞、收藏与评论用于记录社区偏好，当前版本会保存在本机浏览器中，方便你下次继续查看。</p>
+          </details>
+          <details class="faq">
+            <summary>创作者扶持计划如何报名？<span class="plus" aria-hidden="true">+</span></summary>
+            <p>在创作者板块点击「申请加入」，选择扶持计划并提交近三期作品。我们更关注持续更新能力与内容真实性，而非粉丝量级。</p>
+          </details>
+          <details class="faq">
+            <summary>可以向平台举报不合适的内容吗？<span class="plus" aria-hidden="true">+</span></summary>
+            <p>可以。每条视频的操作区都提供反馈入口，我们会按社区规范审核，并在需要时通过官方发布更新处理结果，持续维护值得信赖的社区环境。</p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" id="footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href="#top" aria-label="返回慢叙官网顶部">
+            <span class="brand-mark" aria-hidden="true">叙</span>
+            <span>
+              <span class="brand-name" style="color:#f3e6d9;">慢叙</span>
+              <span class="brand-sub" style="color:#a99d92;">MANXU STUDIO</span>
+            </span>
+          </a>
+          <p>慢生活视频品牌官方网站 · 专注原创高清慢生活影像与创作者社区，持续运营中。用真实、温暖、有品质的内容，陪伴每一种生活节奏。</p>
+        </div>
+
+        <div class="footer-col">
+          <h4>内容</h4>
+          <a href="#focus">焦点影像</a>
+          <a href="#videos">视频社区</a>
+          <a href="#story">关键词解析</a>
+          <a href="#creators">创作者矩阵</a>
+        </div>
+
+        <div class="footer-col">
+          <h4>关于</h4>
+          <a href="#story">品牌故事</a>
+          <a href="#updates">企业动态</a>
+          <a href="#voices">用户口碑</a>
+          <a href="#faq">帮助中心</a>
+        </div>
+
+        <div class="footer-col">
+          <h4>参与</h4>
+          <a href="#creators">创作者扶持</a>
+          <a href="#faq">投稿须知</a>
+          <a href="#updates">合作品牌</a>
+          <a href="#voices">社区公约</a>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 慢叙 MANXU STUDIO · 慢生活视频品牌官方网站 · 版权所有</span>
+        <span class="legal">
+          <span>备案号：京 ICP 备 2026008871 号</span>
+          <span>持续运营中 · 用户至上</span>
+        </span>
+      </div>
+    </div>
+  </footer>
+
+  <button class="to-top" id="toTop" type="button" aria-label="回到顶部">
+    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 13V3M8 3l-5 5M8 3l5 5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </button>
+
+  <!-- Submit modal -->
+  <div class="modal-backdrop" id="submitModal" role="dialog" aria-modal="true" aria-labelledby="submitTitle">
+    <div class="modal">
+      <button class="modal-close" type="button" data-close aria-label="关闭">×</button>
+      <h3 id="submitTitle">向慢叙投稿 / 申请加入</h3>
+      <p>填写作品信息，编辑部会在 7 个工作日内回复。请确保内容为本人原创，符合慢生活社区规范。</p>
+      <form id="submitForm">
+        <div class="field-row">
+          <label for="sName">称呼</label>
+          <input type="text" id="sName" name="name" placeholder="你的昵称或机构名" required>
+        </div>
+        <div class="field-row">
+          <label for="sType">投稿类型</label>
+          <select id="sType" name="type">
+            <option>视频作品投稿</option>
+            <option>创作者扶持计划</option>
+            <option>品牌内容合作</option>
+            <option>问题反馈</option>
+          </select>
+        </div>
+        <div class="field-row">
+          <label for="sLink">作品链接 / 联系方式</label>
+          <input type="text" id="sLink" name="link" placeholder="作品地址或邮箱" required>
+        </div>
+        <div class="field-row">
+          <label for="sMsg">内容简介</label>
+          <textarea id="sMsg" name="msg" placeholder="用两三句话说明你的内容方向与更新计划"></textarea>
+        </div>
+        <button class="btn btn-primary" type="submit">提交给编辑部</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Author modal -->
+  <div class="modal-backdrop" id="authorModal" role="dialog" aria-modal="true" aria-labelledby="authorTitle">
+    <div class="modal">
+      <button class="modal-close" type="button" data-close aria-label="关闭">×</button>
+      <h3 id="authorTitle">作者主页</h3>
+      <p id="authorBody">这里是作者简介。</p>
+      <button class="btn btn-ghost" type="button" data-close>返回页面</button>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      /* ---------- Mobile nav ---------- */
+      var navToggle = document.getElementById("navToggle");
+      var mainNav = document.getElementById("mainNav");
+      if (navToggle && mainNav) {
+        navToggle.addEventListener("click", function () {
+          var open = mainNav.classList.toggle("open");
+          navToggle.setAttribute("aria-expanded", open ? "true" : "false");
+          navToggle.setAttribute("aria-label", open ? "收起导航" : "展开导航");
+        });
+        mainNav.querySelectorAll("a").forEach(function (a) {
+          a.addEventListener("click", function () {
+            if (mainNav.classList.contains("open")) {
+              mainNav.classList.remove("open");
+              navToggle.setAttribute("aria-expanded", "false");
+            }
+          });
+        });
+      }
+
+      /* ---------- Search feedback ---------- */
+      var searchForm = document.getElementById("searchForm");
+      var searchInput = document.getElementById("searchInput");
+      var searchResult = document.getElementById("searchResult");
+      var searchIndex = [
+        { key: "咖啡", tip: "手冲水温对照实验 · 阿核桃" },
+        { key: "手冲", tip: "三款百元手磨横向测评 · 慢半拍实验室" },
+        { key: "陶", tip: "陶杯从泥到釉：阳台手作记录 · 阿核桃" },
+        { key: "厨房", tip: "番茄浓汤慢火四十分钟 · 林间小灶" },
+        { key: "读书", tip: "雨天读书的四个小时 · 迟页" },
+        { key: "城市", tip: "清晨六点的旧城 · 城市探索" },
+        { key: "阳台", tip: "三平米小花园第 90 天 · 生活方式" },
+        { key: "访谈", tip: "辞职做陶三年后 · 晚风访谈录" },
+        { key: "收纳", tip: "小空间改造计划 · 专题企划" },
+        { key: "投稿", tip: "创作者扶持计划第 3 期开放报名" }
+      ];
+      function runSearch(q) {
+        if (!searchResult) return;
+        q = (q || "").trim();
+        if (!q) {
+          searchResult.classList.remove("show");
+          searchResult.innerHTML = "";
+          return;
+        }
+        var hits = searchIndex.filter(function (item) {
+          return item.key.indexOf(q) !== -1 || item.tip.indexOf(q) !== -1;
+        });
+        if (hits.length) {
+          searchResult.innerHTML = "找到 " + hits.length + " 条与「<strong>" + escapeHtml(q) + "</strong>」相关的慢生活内容：<br>" +
+            hits.map(function (h) { return "· " + escapeHtml(h.tip); }).join("<br>");
+        } else {
+          searchResult.innerHTML = "暂未找到「<strong>" + escapeHtml(q) + "</strong>」相关条目。试试「咖啡」「读书」「投稿」等关键词，或通过投稿入口告诉我们你想看的内容。";
+        }
+        searchResult.classList.add("show");
+      }
+      function escapeHtml(str) {
+        return String(str).replace(/[&<>"']/g, function (m) {
+          return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m];
+        });
+      }
+      if (searchForm) {
+        searchForm.addEventListener("submit", function (e) {
+          e.preventDefault();
+          runSearch(searchInput ? searchInput.value : "");
+          showToast("已为你检索慢生活内容");
+        });
+      }
+      if (searchInput) {
+        var searchTimer = null;
+        searchInput.addEventListener("input", function () {
+          clearTimeout(searchTimer);
+          searchTimer = setTimeout(function () { runSearch(searchInput.value); }, 260);
+        });
+      }
+      document.addEventListener("click", function (e) {
+        if (searchResult && !e.target.closest(".tool-wrap")) {
+          searchResult.classList.remove("show");
+        }
+      });
+
+      /* ---------- Toast ---------- */
+      var toast = document.getElementById("toast");
+      var toastTimer = null;
+      function showToast(msg) {
+        if (!toast) return;
+        toast.textContent = msg;
+        toast.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () { toast.classList.remove("show"); }, 2200);
+      }
+
+      /* ---------- Like / Favorite / Copy ---------- */
+      document.addEventListener("click", function (e) {
+        var likeBtn = e.target.closest("[data-like]");
+        if (likeBtn) {
+          var numEl = likeBtn.querySelector(".like-num");
+          var current = numEl ? parseInt(numEl.textContent.replace(/,/g, ""), 10) : 0;
+          var active = likeBtn.classList.toggle("active");
+          likeBtn.setAttribute("aria-pressed", active ? "true" : "false");
+          if (numEl) {
+            var next = active ? current + 1 : Math.max(0, current - 1);
+            numEl.textContent = next.toLocaleString("en-US");
+          }
+          if (active) likeBtn.firstChild.textContent = "♥ ";
+          else likeBtn.firstChild.textContent = "♡ ";
+          showToast(active ? "已点赞，感谢支持原创内容" : "已取消点赞");
+          return;
+        }
+
+        var favBtn = e.target.closest("[data-fav]");
+        if (favBtn) {
+          var fav = favBtn.classList.toggle("active");
+          favBtn.setAttribute("aria-pressed", fav ? "true" : "false");
+          favBtn.textContent = fav ? "♥ 已收藏" : "☆ 收藏";
+          showToast(fav ? "已收进你的慢生活片单" : "已取消收藏");
+          return;
+        }
+
+        var copyBtn = e.target.closest("[data-copy]");
+        if (copyBtn) {
+          var shareText = "慢叙 · 慢生活视频社区：" + (document.title || "");
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(shareText).then(function () {
+              showToast("链接已复制，可分享给同好");
+            }).catch(function () {
+              showToast("分享内容已准备好");
+            });
+          } else {
+            showToast("分享内容已准备好");
+          }
+        }
+      });
+
+      /* ---------- Modals ---------- */
+      var openers = document.querySelectorAll("[data-open]");
+      openers.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var id = btn.getAttribute("data-open");
+          var modal = document.getElementById(id);
+          if (modal) {
+            modal.classList.add("open");
+            document.body.style.overflow = "hidden";
+            var firstInput = modal.querySelector("input, textarea, button");
+            if (firstInput) setTimeout(function () { firstInput.focus(); }, 60);
+          }
+        });
+      });
+      document.querySelectorAll(".modal-backdrop").forEach(function (backdrop) {
+        backdrop.addEventListener("click", function (e) {
+          if (e.target === backdrop) closeModal(backdrop);
+        });
+        backdrop.querySelectorAll("[data-close]").forEach(function (btn) {
+          btn.addEventListener("click", function () { closeModal(backdrop); });
+        });
+      });
+      function closeModal(backdrop) {
+        backdrop.classList.remove("open");
+        document.body.style.overflow = "";
+      }
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape") {
+          document.querySelectorAll(".modal-backdrop.open").forEach(closeModal);
+        }
+      });
+
+      /* ---------- Author modal ---------- */
+      var authorData = {
+        "林间小灶": "林间小灶，慢生活视频社区美食烹饪创作者，作品 86 条，粉丝 21.4 万。做过八年餐厅后厨，擅长把家常菜拆成可复现步骤，坚持保留失败过程。每周三更新，已连续更新 142 周，是平台「慢生活做饭」内容的重要代表。",
+        "迟页": "迟页，出版社编辑，慢生活视频社区读书与治愈影像创作者，作品 54 条，粉丝 13.8 万。坚持无解说、保留环境声的阅读影像，常被用户用作工作背景。参与慢叙「阅读季」企划的策划与选书，强调安静本身也是内容。",
+        "阿核桃": "阿核桃，陶瓷工作室主理人，慢生活视频社区手作与咖啡创作者，作品 112 条，粉丝 18.6 万。习惯用对照实验聊器具，从手冲水温到拉坯收缩率都给出可验证数据。创作者扶持计划第一期成员，负责手作栏目的选题共建。",
+        "慢半拍实验室": "慢半拍实验室，三人测评小队，专注家居与厨房小物长期测评，作品 47 条，粉丝 9.2 万。不接单条软广，样品自购或匿名采购，擅长用三个月以上周期观察产品，为慢生活社区提供可靠的购买参考。"
+      };
+      document.addEventListener("click", function (e) {
+        var authorBtn = e.target.closest("[data-author]");
+        if (authorBtn) {
+          var name = authorBtn.getAttribute("data-author");
+          var modal = document.getElementById("authorModal");
+          var title = document.getElementById("authorTitle");
+          var body = document.getElementById("authorBody");
+          if (modal && title && body) {
+            title.textContent = name + " · 慢叙创作者";
+            body.textContent = authorData[name] || "该创作者的主页正在整理中，欢迎通过投稿入口了解更多。";
+            modal.classList.add("open");
+            document.body.style.overflow = "hidden";
+          }
+        }
+      });
+
+      /* ---------- Submit form ---------- */
+      var submitForm = document.getElementById("submitForm");
+      if (submitForm) {
+        submitForm.addEventListener("submit", function (e) {
+          e.preventDefault();
+          var modal = document.getElementById("submitModal");
+          if (modal) closeModal(modal);
+          submitForm.reset();
+          showToast("已提交到慢叙编辑部，7 个工作日内回复你");
+        });
+      }
+
+      /* ---------- Back to top ---------- */
+      var toTop = document.getElementById("toTop");
+      if (toTop) {
+        window.addEventListener("scroll", function () {
+          if (window.scrollY > 420) toTop.classList.add("show");
+          else toTop.classList.remove("show");
+        }, { passive: true });
+        toTop.addEventListener("click", function () {
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        });
+      }
+
+      /* ---------- Anchor offset for sticky bar ---------- */
+      function adjustAnchor() {
+        var shell = document.querySelector(".sticky-shell");
+        if (!shell) return;
+        var h = shell.offsetHeight;
+        document.documentElement.style.setProperty("--sticky-h", (h + 14) + "px");
+      }
+      adjustAnchor();
+      window.addEventListener("resize", adjustAnchor);
+      window.addEventListener("load", adjustAnchor);
+    })();
+  </script>
+</body>
+                                  </html>
